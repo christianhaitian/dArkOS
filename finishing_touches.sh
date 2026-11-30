@@ -86,6 +86,14 @@ sudo cp scripts/firstboot.sh ${mountpoint}/firstboot.sh
 sudo cp scripts/firstboot.service Arkbuild/etc/systemd/system/firstboot.service
 sudo chroot Arkbuild/ bash -c "systemctl enable firstboot"
 
+# Keep the clock from booting behind the games' saved RTC time on devices without a working RTC
+sudo cp scripts/persist-clock.sh Arkbuild/usr/local/bin/persist-clock.sh
+sudo chmod 755 Arkbuild/usr/local/bin/persist-clock.sh
+sudo cp scripts/persist-clock.service Arkbuild/etc/systemd/system/persist-clock.service
+sudo cp scripts/persist-clock-tick.service Arkbuild/etc/systemd/system/persist-clock-tick.service
+sudo cp scripts/persist-clock-tick.timer Arkbuild/etc/systemd/system/persist-clock-tick.timer
+sudo chroot Arkbuild/ bash -c "systemctl enable persist-clock persist-clock-tick.timer"
+
 # Add hotkeydaemon service and python script
 sudo cp hotkeydaemon/killer_daemon.service Arkbuild/etc/systemd/system/killer_daemon.service
 sudo cp hotkeydaemon/killer_daemon.py Arkbuild/usr/local/bin/killer_daemon.py
