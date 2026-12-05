@@ -13,6 +13,7 @@ for d in GC StateSaves ScreenShots Wii; do
 done
 
 export DOLPHIN_EMU_USERPATH="${HOME}/.local/share/dolphin-emu/"
+export VK_ICD_FILENAMES=/opt/malisx2/malisx2.json
 
 if [[ "$(free -m | awk '/^Mem:/{print $2}')" -lt "1900" ]]; then
   if [[ -z "$(zramctl)" ]]; then
@@ -37,6 +38,20 @@ fi
 
 if [[ ! -z $(grep MINILOONG /home/ark/.config/.DEVICE) ]]; then
   sed -i '/Buttons\/Hotkey =/c\Buttons\/Hotkey = Button 10' ${HOME}/.local/share/dolphin-emu/Config/GCPadNew.ini
+    # Detect HDMI connection
+  if [[ -z $(grep "DisplayRotation" /home/ark/.local/share/dolphin-emu/Config/GFX.ini) ]]; then
+    sed -i '/^\[Settings\]$/a DisplayRotation = 270' /home/ark/.local/share/dolphin-emu/Config/GFX.ini
+  fi
+  for status in /sys/class/drm/card*-HDMI-A-*/status; do
+    [ -e "$status" ] || continue
+    if grep -q disconnected "$status"; then
+      sed -i -E 's|^DisplayRotation = .*|DisplayRotation = 270|' /home/ark/.local/share/dolphin-emu/Config/GFX.ini
+      break
+    else
+      sed -i -E 's|^DisplayRotation = .*|DisplayRotation = 0|' /home/ark/.local/share/dolphin-emu/Config/GFX.ini
+      break
+    fi
+  done
 fi
 
 /opt/dolphin/dolphin-emu-nogui -p drm -a HLE -e "${3}"

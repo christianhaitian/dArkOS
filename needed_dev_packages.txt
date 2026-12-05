@@ -32,6 +32,7 @@ libopenal-dev
 libphysfs-dev
 libpixman-1-dev
 libpng-dev
+libpugixml-dev
 libsdl2-gfx-dev
 libsdl2-image-dev
 libsdl2-mixer-dev
@@ -49,6 +50,8 @@ libvorbisidec-dev
 libvpx-dev
 libvulkan-dev
 libzip-dev
+lld
+llvm
 ninja-build
 pkg-config
 rapidjson-dev
