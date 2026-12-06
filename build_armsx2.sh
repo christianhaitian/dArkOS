@@ -1,6 +1,6 @@
 #!/bin/bash
 
-ARMSX2_FILE="ARMSX2-nightly-20261122-63703376113cb1de711-Linux-arm64-SDL-handheld.tar.zst"
+ARMSX2_FILE=$(curl -s https://api.github.com/repos/ARMSX2/ARMSX2/releases | jq -r '[.[] | select(.tag_name | startswith("nightly-"))][0].assets[].name | select(endswith("Linux-arm64-SDL-handheld.tar.zst"))')
 ARMSX2_NIGHTLY=$(echo $ARMSX2_FILE | cut -d'-' -f2,3)
 ARMSX2_SHA=$(echo $ARMSX2_FILE | cut -d'-' -f4)
 MALISX2_FILE="malisx2-0.6.1-aarch64.tar.gz"

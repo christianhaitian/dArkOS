@@ -2,6 +2,7 @@ ant
 autotools-dev
 build-essential
 ccache
+clang
 curl
 imagemagick
 jq
