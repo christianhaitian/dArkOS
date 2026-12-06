@@ -80,7 +80,7 @@ sudo mkdir -p Arkbuild/home/ark/.config/retroarch/cores
 mkdir -p /tmp/$CORE_REPO-retroarchcores
 mkdir -p /tmp/libretro-core-info
 for i in {1..9}; do
-  git clone --depth=1 https://github.com/christianhaitian/retroarch-cores.git /tmp/$CORE_REPO-retroarchcores && break || sleep 5
+  git clone --depth=1 https://github.com/christianhaitian/retroarch-cores.git -b $CORE_REPO /tmp/$CORE_REPO-retroarchcores && break || sleep 5
 done
 for i in {1..9}; do
   git clone --depth=1 https://github.com/libretro/libretro-core-info.git /tmp/libretro-core-info && break || sleep 5
