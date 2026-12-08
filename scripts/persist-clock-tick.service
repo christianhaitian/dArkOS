@@ -1,0 +1,6 @@
+[Unit]
+Description=Save the current time (covers hard power-offs)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/touch /var/lib/systemd/timesync/clock
