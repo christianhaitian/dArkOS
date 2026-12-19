@@ -76,6 +76,9 @@ sudo chroot Arkbuild/ bash -c "(crontab -l 2>/dev/null; echo \"@reboot /usr/loca
 # Check for connected headphones on boot
 sudo chroot Arkbuild/ bash -c "(crontab -l 2>/dev/null; echo \"@reboot /usr/local/bin/headphone-audio-switch.sh &\") | crontab -"
 
+# Enable zram
+sudo chroot Arkbuild/ bash -c "(crontab -l 2>/dev/null; echo \"@reboot /usr/local/bin/enable_zram &\") | crontab -"
+
 # Find and record panel id on boot (for rg353 devices only)
 if [[ "$UNIT" == *"353"* ]]; then
   sudo chroot Arkbuild/ bash -c "(crontab -l 2>/dev/null; echo \"@reboot dmesg | grep 'panel id' > /home/ark/.config/.panel_info &\") | crontab -"
@@ -256,6 +259,7 @@ sudo chroot Arkbuild/ bash -c "systemctl enable audiostate"
 sudo cp -R scripts/.asoundbackup/ Arkbuild/usr/local/bin/
 sudo cp scripts/round_end.wav Arkbuild/usr/local/bin/
 sudo cp scripts/checkbrightonboot Arkbuild/usr/local/bin/
+sudo cp scripts/enable_zram Arkbuild/usr/local/bin/
 sudo cp scripts/current_* Arkbuild/usr/local/bin/
 sudo cp scripts/finish.sh Arkbuild/usr/local/bin/
 sudo cp scripts/pause.sh Arkbuild/usr/local/bin/

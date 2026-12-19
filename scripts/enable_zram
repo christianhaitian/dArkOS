@@ -1,0 +1,17 @@
+#!/bin/bash
+
+if [[ "$(free -m | awk '/^Mem:/{print $2}')" -lt "1900" ]]; then
+  if [[ -z "$(zramctl)" ]]; then
+    printf "Enabling zram...\n" | sudo tee /dev/kmsg
+    sudo modprobe zram num_devices=1
+    if [[ "$(tr -d '\0' < /proc/device-tree/compatible)" == *"rk3566"* ]]; then
+      echo lz4 | sudo tee /sys/block/zram0/comp_algorithm
+    else
+      echo lzo | sudo tee /sys/block/zram0/comp_algorithm
+    fi
+    echo 1G | sudo tee /sys/block/zram0/disksize
+    sudo /usr/sbin/mkswap /dev/zram0
+    sudo /usr/sbin/swapon /dev/zram0 -p 100
+    printf "Zram is ready!" | sudo tee /dev/kmsg
+  fi
+fi
